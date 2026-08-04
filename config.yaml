@@ -1,0 +1,24 @@
+# Standalone multisensor frame-product builder configuration.
+#
+# `python -m multisensor.run` builds (or reuses) one MCIT-anchored
+# multisensor frame NetCDF per CAPPI radar scan. In realtime mode it polls and
+# retries scans until object_tracking context arrives. cell_selection consumes
+# each atomically published product from output_root.
+
+dates:
+  start_date: "20250601"
+  end_date: "20250831"
+
+runtime:
+  mode: batch
+  poll_interval_s: 30.0
+  late_file_timeout_s: 120.0
+  workers: 1
+
+paths:
+  cappi_root: /mnt/data0/data/maas/nexrad/huntsville/cappi
+  ot_output_root: /home/femi/PyMOSAIC/hermes/object_tracking/output
+  output_root: /home/femi/PyMOSAIC/hermes/multisensor
+  abi_l2_root: /mnt/data0/data/maas/goes16/huntsville/grid
+
+max_delta_s: 240.0
