@@ -6,7 +6,7 @@ cells plus colocated GOES/OT/AACP/CAPPI context. Downstream packages such as
 sensor joins themselves.
 """
 
-from .product import load_multisensor_frame, write_multisensor_frame
+from .io.product import load_multisensor_frame, write_multisensor_frame
 
 __all__ = [
     "load_multisensor_frame",
